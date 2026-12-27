@@ -1,0 +1,3 @@
+- insert:
+    - id: perrylink-read-vocab
+      name: 'dsh-read-vocab'
