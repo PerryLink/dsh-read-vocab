@@ -1,5 +1,9 @@
 # dsh-read-vocab
 
+[![npm version](https://img.shields.io/npm/v/dsh-read-vocab?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-read-vocab)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-read-vocab?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-read-vocab?ref=badge)
+
 简体中文 | [English](README-en.md)
 
 **面向 DeepSeek Harness 的多语种语境生词提取与复习插件：支持英/日/德/法原著精读提词、英语词形还原、CEFR/考研/雅思/JLPT 难度分级、强制书名/章节/原句溯源、SM-2 复习调度与 Anki/欧路词典直导。**
@@ -33,6 +37,11 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-read-vocab'
 > 从这段英文经济学文章里提取 B2/雅思及以上难度的生词并做词形还原，把带原句的生词存进我的本地生词本，然后导出一份 Anki TSV 卡片文件。
 
 卸载请执行 `dsh plugin --profile <name> remove dsh-read-vocab`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -74,7 +83,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-read-vocab'
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`cordis ^4.0.0`
+- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
 
