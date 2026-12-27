@@ -9,7 +9,7 @@
 **面向 DeepSeek Harness 的多语种语境生词提取与复习插件：支持英/日/德/法原著精读提词、英语词形还原、CEFR/考研/雅思/JLPT 难度分级、强制书名/章节/原句溯源、SM-2 复习调度与 Anki/欧路词典直导。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero native deps
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero native deps
 <!-- /automd:compat -->
 
 > **双轴隐私边界**：轴1 执行隔离：`Plugin Local-Only`（生词库、复习进度与导出文件全部保存在本地，零云账号绑定）；轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（抽取出的候选生词与原句会进入宿主 LLM 上下文，取决于宿主机模型端点）。
@@ -82,7 +82,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-read-vocab'
 ## 兼容性
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25`
+- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
 - **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
