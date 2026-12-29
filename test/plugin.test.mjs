@@ -47,12 +47,13 @@ test('read-vocab lemmatization, CEFR filter, mandatory provenance, SM-2 review &
     });
     assert.equal(saved.entry.lemma, 'mitigate');
 
-    const due = reviewDueVocab({ vaultPath, referenceDate: '2026-12-27' });
+    const referenceDate = saved.entry.nextReviewDate;
+    const due = reviewDueVocab({ vaultPath, referenceDate });
     assert.equal(due.totalDue, 1);
 
     const afterGrade = reviewDueVocab({
       vaultPath,
-      referenceDate: '2026-12-27',
+      referenceDate,
       gradeUpdates: [{ id: saved.entry.id, quality: 5 }],
     });
     assert.equal(afterGrade.gradedCount, 1);
