@@ -38,6 +38,7 @@ export function createReadVocabTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return boundedJson(extractDocVocab({ ...args, language: args.language ?? 'en', maxCandidates: args.maxCandidates ?? 30 }))
     },
@@ -68,6 +69,7 @@ export function createReadVocabTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return boundedJson(filterVocabByLevel({ ...args, language: args.language ?? 'en', minLevel: args.minLevel ?? 'B2' }))
     },
@@ -119,6 +121,7 @@ export function createReadVocabTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: (args) => !args.gradeUpdates || args.gradeUpdates.length === 0,
     async execute(args) {
       return boundedJson(reviewDueVocab({ ...args, limit: args.limit ?? 20 }))
     },
@@ -137,6 +140,7 @@ export function createReadVocabTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: (args) => !args.outputPath,
     async execute(args) {
       return boundedJson(exportVocabAnkiTsv({ ...args, format: args.format ?? 'anki_tsv' }))
     },
