@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "多语种语境生词提取与复习",
+    "description": "面向 DeepSeek Harness 的多语种语境生词提取与复习插件：支持英/日/德/法原著精读提词、词形还原、CEFR/考研/雅思/JLPT 难度分级、强制书名/章节/原句溯源、SM-2 复习调度与 Anki/欧路词典导出。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}

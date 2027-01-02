@@ -1,89 +1,71 @@
+<div align="center">
+
 # dsh-read-vocab
 
-[简体中文](README.md) | English
+**Multi-language contextual vocabulary extractor and spaced-repetition plugin for DeepSeek Harness: supports EN/JA/DE/FR reading extraction, English lemmatization, CEFR/IELTS/Kaoyan/JLPT filtering, mandatory book/chapter/sentence provenance, SM-2 review scheduling, and Anki/Eudic export.**
 
-> Context-aware vocabulary extractor with CEFR level filtering, SM-2 spaced repetition scheduling, and Anki CSV export (`perrylink-read-vocab`).
+[简体中文](README.md) | **English** | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [हिन्दी](README-hi.md) | [Español](README-es.md) | [Português](README-pt.md) | [Français](README-fr.md) | [Deutsch](README-de.md) | [Русский](README-ru.md)
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: 100% local reading & vocabulary deck store; zero external APIs required
-- **License**: Apache-2.0
-<!-- /automd:compat -->
+`v0.1.2` · DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `^24.22.3 || >=26.13.1` · [Apache-2.0](LICENSE) · [Market Details](docs/MARKET-en.md)
 
-## Overview
+</div>
 
-`dsh-read-vocab` turns real articles, papers, and ebooks you read into a personal spaced-repetition vocabulary deck. It extracts candidate words alongside their original source sentences, filters by CEFR difficulty band (A1–C2), schedules reviews locally, and exports clean Anki-ready CSV decks.
+`dsh-read-vocab` (Cordis row ID `perrylink-read-vocab`) is built for intensive foreign-language readers and IELTS/Kaoyan/JLPT learners. Every saved entry requires **book title + chapter + source sentence** provenance, merges English inflections via lemmatization, schedules offline SM-2 reviews, and exports 5-column Anki TSV or Eudic files.
 
 ## Quick Start
 
-Install the plugin in DeepSeek Harness:
+1. Install the plugin in your DSH workspace:
 
 ```bash
-dsh plugin add dsh-read-vocab
+dsh plugin --profile <name> add dsh-read-vocab
 ```
 
-Or configure it in `cordis.patch.yml`:
+2. Verify `perrylink-read-vocab` is mounted in your profile:
 
-```yaml
-plugins:
-  perrylink-read-vocab:
-    vocabDir: ~/.dsh/read-vocab
-    defaultMinCefr: B2
+```powershell
+dsh --profile <name> --dump-config | Select-String 'perrylink-read-vocab'
 ```
 
-**First prompt to try**:
+3. Try your first prompt:
 
-> Extract B2–C2 vocabulary from `paper-intro.md` with original context sentences, save them to my local deck, list cards due today, and export an Anki-ready CSV.
+> Extract B2/IELTS and higher vocabulary from this English economics passage with lemmatization, save each word with its source sentence into my local vocabulary bank, and export an Anki TSV deck file.
+
+Uninstall with `dsh plugin --profile <name> remove dsh-read-vocab`. You can also browse and install via the PerryLink catalog source in DSH Desktop Market.
 
 ## Core Capabilities
 
-- **Document Vocabulary Extraction**: Tokenizes and lemmatizes English documents while preserving original context sentences (`vocab_extract_doc`).
-- **CEFR Band Filtering**: Filters out basic words and highlights target B1/B2/C1/C2 vocabulary (`vocab_filter_cefr`).
-- **Context Card Storage**: Persists headwords, definitions, source quotes, and mastery states locally (`vocab_save_context`).
-- **Due Review Queue**: Surfaces cards scheduled for spaced-repetition review (`vocab_review_due`).
-- **Anki CSV Export**: Exports UTF-8 CSV decks formatted for direct Anki import with tags and context (`vocab_export_anki_csv`).
+- **Mandatory Context Provenance**: `vocab_save_context` enforces non-empty `bookTitle` and `sentence` so every flashcard preserves real reading context.
+- **Multi-Language + Lemmatization + Exam Presets**: Supports `en / ja / de / fr`, merges English inflections (`mitigating -> mitigate`), and ships `ielts`, `kaoyan`, and `jlpt_n1` filter presets.
+- **Built-In SM-2 Spaced Repetition**: `vocab_review_due` lists due cards and updates `easeFactor` and next review dates from 0–5 recall scores.
+- **Dual-Format Export**: `vocab_export_anki_csv` exports 5-column Anki TSV (`lemma`, `gloss`, `sentence`, `source`, `tags`) or Eudic (`eudic_txt`) files.
 
-## How It Works
+## Commands, Tools & UI
 
-1. Extract vocabulary and context from any local text via `vocab_extract_doc`.
-2. Filter to your target difficulty band with `vocab_filter_cefr`.
-3. Save selected words (`vocab_save_context`), review due items (`vocab_review_due`), or export to Anki (`vocab_export_anki_csv`).
+Registers 5 core tools with no standalone Web UI:
 
-## Tools
-
-| Tool | Purpose | Side Effects |
-| --- | --- | --- |
-| `vocab_extract_doc` | Extract candidate vocabulary and surrounding sentences from a document | Read-only |
-| `vocab_filter_cefr` | Filter extracted terms by CEFR proficiency bands (A1–C2) | Read-only |
-| `vocab_save_context` | Save vocabulary entries with context sentences to the local deck | Writes local vocab store |
-| `vocab_review_due` | List vocabulary cards due for spaced-repetition review | Read-only |
-| `vocab_export_anki_csv` | Export saved vocabulary cards to an Anki-compatible UTF-8 CSV file | Writes CSV file |
+| Tool | Risk Level | Purpose |
+| :--- | :--- | :--- |
+| `vocab_extract_doc` | R0 (read-only) | Extracts candidate EN/JA/DE/FR vocabulary with lemmatization and source sentences |
+| `vocab_filter_cefr` | R0 (read-only) | Filters candidates by CEFR (A1–C2), Kaoyan, IELTS, or JLPT level |
+| `vocab_save_context` | R1 (local write) | Idempotently saves lemmas with mandatory book title, chapter, and source sentence |
+| `vocab_review_due` | R1 (optional status write) | Lists today's due cards and applies SM-2 recall scores (0–5) |
+| `vocab_export_anki_csv` | R1 (local write) | Exports Anki TSV or Eudic import files with full context and provenance |
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `vocabDir` | `string` | `~/.dsh/read-vocab` | Local directory for vocabulary deck storage |
-| `defaultMinCefr` | `'A1' \| 'A2' \| 'B1' \| 'B2' \| 'C1' \| 'C2'` | `'B2'` | Minimum CEFR level included by default |
+No extra configuration keys are required. Mounting is handled automatically by `cordis.patch.yml`:
 
-## Security & Privacy Boundaries
+```yaml
+- insert:
+    - id: perrylink-read-vocab
+      name: 'dsh-read-vocab'
+```
 
-- **100% Offline Deck**: Reading passages and learning history never leave your machine.
-- **Standard CSV Portability**: Decks export cleanly to Anki or any spreadsheet without vendor lock-in.
+## Security Boundaries & Compatibility
 
-## Compatibility
-
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**Does it require an Anki desktop plugin or AnkiConnect?**
-No. It exports standard UTF-8 CSV files that import directly into Anki desktop or AnkiMobile without running background listeners.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Pairs with `dsh-ebook-desk` and `dsh-read-inbox`.
+- **Dual-Axis Privacy Boundary**: Axis 1 Execution Isolation is `Plugin Local-Only` (local storage, SM-2, and export with zero cloud accounts or AnkiConnect ports). Axis 2 End-to-End Data Boundary is `Egress: Unknown (Host-Managed)`.
+- **Heuristics & Interop**: Built-in difficulty heuristics cover general reading; override `level` manually for medical/legal terms. Pairs with `dsh-ebook-desk` and `dsh-ingest`.
+- **Compatibility**: DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode); Node.js `^24.22.3 || >=26.13.1`; zero native dependencies.
 
 ## Development & License
 
@@ -92,6 +74,4 @@ pnpm install
 pnpm run check
 ```
 
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+Released under the [Apache-2.0](LICENSE) license.

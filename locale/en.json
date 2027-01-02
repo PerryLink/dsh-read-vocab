@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Multi-Language Contextual Vocabulary",
+    "description": "Multi-language contextual vocabulary extractor for DeepSeek Harness supporting EN/JA/DE/FR texts, English lemmatization, CEFR/JLPT/exam filtering, mandatory book/chapter/sentence provenance, SM-2 review scheduling, and Anki/Eudic export.",
+    "detail": "docs/MARKET-en.md"
+  }
+}
